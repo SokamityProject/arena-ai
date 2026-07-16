@@ -9,6 +9,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -55,14 +56,14 @@ public class MainActivity extends AppCompatActivity {
 
         swipeRefresh.setOnRefreshListener(() -> webView.reload());
 
-        // Tombol back = mundur di history WebView
+        // Tombol back = mundur di history WebView, konfirmasi sebelum keluar
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 if (webView.canGoBack()) {
                     webView.goBack();
                 } else {
-                    finish();
+                    confirmExit();
                 }
             }
         });
@@ -70,6 +71,15 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             webView.loadUrl(START_URL);
         }
+    }
+
+    private void confirmExit() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.exit_title)
+                .setMessage(R.string.exit_message)
+                .setPositiveButton(R.string.exit_yes, (d, w) -> finish())
+                .setNegativeButton(R.string.exit_no, null)
+                .show();
     }
 
     @Override
