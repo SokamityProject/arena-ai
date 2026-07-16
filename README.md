@@ -1,16 +1,14 @@
-# WebView APK
+# Arena AI (WebView APK)
 
-Aplikasi Android WebView sederhana yang di-build otomatis lewat **GitHub Actions** — tidak perlu Android Studio.
+Aplikasi Android WebView untuk **https://arena.ai/search/direct**, di-build otomatis lewat **GitHub Actions** — tidak perlu Android Studio.
 
 ## Cara pakai
 
-1. **Ganti URL** di `app/src/main/java/com/example/webviewapp/MainActivity.java`:
+1. **Ganti URL** (bila perlu) di `app/src/main/java/com/arena/ai/MainActivity.java`:
    ```java
-   private static final String START_URL = "https://www.example.com";
+   private static final String START_URL = "https://arena.ai/search/direct";
    ```
-2. **Ganti nama aplikasi** di `app/src/main/res/values/strings.xml` (opsional).
-3. **Ganti applicationId** di `app/build.gradle` (opsional, misal `com.namakamu.app`).
-4. Push ke GitHub → build jalan otomatis.
+2. Push ke GitHub → build jalan otomatis.
 
 ## Mengambil APK hasil build
 

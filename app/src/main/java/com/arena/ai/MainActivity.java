@@ -1,4 +1,4 @@
-package com.example.webviewapp;
+package com.arena.ai;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
@@ -15,7 +15,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 public class MainActivity extends AppCompatActivity {
 
     // ====== GANTI URL DI SINI ======
-    private static final String START_URL = "https://www.example.com";
+    private static final String START_URL = "https://arena.ai/search/direct";
     // ===============================
 
     private WebView webView;
