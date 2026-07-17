@@ -24,6 +24,5 @@ Aplikasi Android WebView untuk **https://arena.ai/search/direct**, di-build otom
 ## Fitur
 
 - WebView full screen dengan JavaScript & DOM storage aktif
-- Pull-to-refresh (tarik ke bawah untuk reload)
 - Tombol back menavigasi mundur history web
 - State tersimpan saat rotasi layar

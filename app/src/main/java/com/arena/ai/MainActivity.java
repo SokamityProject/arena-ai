@@ -11,7 +11,6 @@ import android.webkit.WebViewClient;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -20,7 +19,6 @@ public class MainActivity extends AppCompatActivity {
     // ===============================
 
     private WebView webView;
-    private SwipeRefreshLayout swipeRefresh;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -29,7 +27,6 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         webView = findViewById(R.id.webview);
-        swipeRefresh = findViewById(R.id.swipe_refresh);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -47,14 +44,7 @@ public class MainActivity extends AppCompatActivity {
                 // Semua link dibuka di dalam WebView
                 return false;
             }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                swipeRefresh.setRefreshing(false);
-            }
         });
-
-        swipeRefresh.setOnRefreshListener(() -> webView.reload());
 
         // Tombol back = mundur di history WebView, konfirmasi sebelum keluar
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
