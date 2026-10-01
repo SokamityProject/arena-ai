@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity {
 
     // ====== GANTI URL DI SINI ======
-    private static final String START_URL = "https://arena.ai/search/direct";
+    private static final String START_URL = "https://arena.ai/search/direct?model_a=claude-sonnet-4-6-search";
     // ===============================
 
     private WebView webView;
